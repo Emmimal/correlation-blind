@@ -49,7 +49,7 @@ are only slightly more similar to each other (0.72) than to Gaussian networks (0
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/correlation-blind.git
+git clone https://github.com/Emmimal/correlation-blind.git
 cd correlation-blind
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

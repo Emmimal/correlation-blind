@@ -1,0 +1,90 @@
+CorrelationBlind v3 | data_seeds=5 init_seeds=5 epochs=200 n_train=4000
+
+=== STEP 1: Pearson matrix (x1, x2, y) matching ===
+Worst |train corr - TARGET| over all 25 generated datasets: 2.50e-16
+Worst pairwise train-matrix difference between datasets: 3.33e-16
+Worst |independent TEST corr - TARGET| (frozen transform, fresh draw): 0.043
+              corr_x1x2  corr_x1y  corr_x2y  var_x1  var_x2
+dataset                                                    
+Gaussian            0.2       0.3       0.3     1.0     1.0
+XOR-like            0.2       0.3       0.3     1.0     1.0
+Rings               0.2       0.3       0.3     1.0     1.0
+Clusters            0.2       0.3       0.3     1.0     1.0
+Heavy-tailed        0.2       0.3       0.3     1.0     1.0
+
+=== STEP 2: What the matched correlation matrix does not capture (data seed 0) ===
+              spearman_x1y  spearman_x2y  spearman_x1x2  MI_x1_y  MI_x2_y  mean_excess_kurtosis
+dataset                                                                                        
+Gaussian             0.298         0.297          0.195    0.045    0.061                 0.010
+XOR-like             0.200         0.209          0.270    0.403    0.388                -1.062
+Rings                0.212         0.211          0.134    0.274    0.241                -1.441
+Clusters             0.269         0.263          0.179    0.198    0.057                -1.235
+Heavy-tailed         0.328         0.355          0.210    0.078    0.084                41.658
+
+=== STEP 3: Training 125 networks ===
+
+=== STEP 4: Predictive behaviour (mean over data draws; CI across data draws) ===
+              mlp_acc  mlp_acc_ci95  std_from_init  std_from_data_draw      f1  test_logloss  logistic_acc  logistic_ci95  tree_acc  svm_acc  mlp_minus_logistic
+dataset                                                                                                                                                         
+Gaussian       0.6633        0.0034         0.0009              0.0027  0.6594        0.6121        0.6662         0.0057    0.6484   0.6656             -0.0029
+XOR-like       0.9896        0.0035         0.0024              0.0029  0.9896        0.0252        0.6329         0.0067    0.9981   0.9690              0.3567
+Rings          0.9528        0.0148         0.0010              0.0119  0.9524        0.1054        0.6192         0.0105    0.9441   0.9538              0.3336
+Clusters       0.8847        0.0116         0.0008              0.0093  0.8843        0.2587        0.5362         0.0072    0.8755   0.8849              0.3484
+Heavy-tailed   0.7201        0.0039         0.0007              0.0032  0.7098        0.5595        0.6947         0.0046    0.7126   0.7198              0.0254
+
+=== STEP 4b: Learning-curve diagnostics ===
+              epochs_to_90pct_loss_drop  total_loss_drop  late_improvement
+dataset                                                                   
+Gaussian                          20.80           0.0506            0.0003
+XOR-like                          40.80           0.6208            0.0019
+Rings                             10.84           0.5401            0.0003
+Clusters                          11.40           0.3919            0.0005
+Heavy-tailed                      22.76           0.1023            0.0002
+(epochs_to_90pct_loss_drop = first epoch where training loss has completed 90% of its own total drop; it is unreliable when total_loss_drop is tiny, e.g. Gaussian. late_improvement = loss change over the last 20 of 200 epochs; values >~0.005 mean still improving.)
+
+MLP accuracy spread between datasets: 0.3263; largest seed-driven std (init or data): 0.0119
+
+=== STEP 5: Representation similarity (linear CKA) ===
+[grid  ] layer 1: same data sample/diff init = 0.929 | same dataset/diff data draw = 0.939 | different dataset = 0.922 | gap = 0.016 | permutation p <0.001
+[grid  ] layer 2: same data sample/diff init = 0.840 | same dataset/diff data draw = 0.848 | different dataset = 0.548 | gap = 0.300 | permutation p <0.001
+[pooled] layer 1: same data sample/diff init = 0.925 | same dataset/diff data draw = 0.935 | different dataset = 0.916 | gap = 0.019 | permutation p <0.001
+[pooled] layer 2: same data sample/diff init = 0.862 | same dataset/diff data draw = 0.869 | different dataset = 0.562 | gap = 0.306 | permutation p <0.001
+
+Mean CKA between dataset pairs, pooled probe, hidden layer 2 (diagonal = same dataset, different network):
+              Gaussian  XOR-like  Rings  Clusters  Heavy-tailed
+Gaussian         0.902     0.709  0.344     0.722         0.845
+XOR-like         0.709     0.722  0.292     0.641         0.689
+Rings            0.344     0.292  0.943     0.305         0.381
+Clusters         0.722     0.641  0.305     0.874         0.696
+Heavy-tailed     0.845     0.689  0.381     0.696         0.897
+
+Mean CKA between dataset pairs, grid probe, hidden layer 2 (diagonal = same dataset, different network):
+              Gaussian  XOR-like  Rings  Clusters  Heavy-tailed
+Gaussian         0.870     0.706  0.309     0.757         0.801
+XOR-like         0.706     0.693  0.259     0.654         0.703
+Rings            0.309     0.259  0.937     0.245         0.331
+Clusters         0.757     0.654  0.245     0.875         0.717
+Heavy-tailed     0.801     0.703  0.331     0.717         0.857
+
+Per-dataset check (pooled probe, layer 2): within-dataset CKA vs mean CKA to the other four datasets
+  Gaussian      within = 0.902 | to others (avg) = 0.655 | closest other: Heavy-tailed 0.845 | margin over closest = +0.056
+  XOR-like      within = 0.722 | to others (avg) = 0.583 | closest other: Gaussian 0.709 | margin over closest = +0.013
+  Rings         within = 0.943 | to others (avg) = 0.331 | closest other: Heavy-tailed 0.381 | margin over closest = +0.562
+  Clusters      within = 0.874 | to others (avg) = 0.591 | closest other: Gaussian 0.722 | margin over closest = +0.153
+  Heavy-tailed  within = 0.897 | to others (avg) = 0.653 | closest other: Gaussian 0.845 | margin over closest = +0.052
+
+=== STEP 6: Dial - strength of hidden XOR-like structure (data seed 0) ===
+ alpha  mlp_acc  mlp_acc_std  logistic_acc  cka_to_alpha0_layer2  train_corr_gap
+  0.00   0.6578       0.0013        0.6608                0.8972             0.0
+  0.25   0.7088       0.0019        0.6456                0.7558             0.0
+  0.50   0.7967       0.0041        0.6452                0.6569             0.0
+  0.75   0.8794       0.0040        0.6402                0.6678             0.0
+  1.00   0.9886       0.0025        0.6312                0.7037             0.0
+(Accuracy rises steadily with alpha. CKA need not be monotonic - read the curve, don't force a story on it.)
+
+=== KEY NUMBERS FOR THE STORY ===
+1. Worst pairwise train-matrix difference: 3.3e-16
+2. MLP test accuracy (95% CI across data draws): Gaussian 0.663±0.003; XOR-like 0.990±0.004; Rings 0.953±0.015; Clusters 0.885±0.012; Heavy-tailed 0.720±0.004
+3. Logistic accuracy: Gaussian 0.666; XOR-like 0.633; Rings 0.619; Clusters 0.536; Heavy-tailed 0.695
+3b. Tree / RBF-SVM accuracy: Gaussian 0.648/0.666; XOR-like 0.998/0.969; Rings 0.944/0.954; Clusters 0.876/0.885; Heavy-tailed 0.713/0.720
+4. Pooled-probe layer-2 CKA: same sample/diff init 0.862, diff data draw 0.869, different dataset 0.562

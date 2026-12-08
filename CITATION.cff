@@ -7,7 +7,7 @@ license: MIT
 authors:
   - family-names: Alexander
     given-names: "Emmimal P"
-repository-code: "https://github.com/<your-username>/correlation-blind"
+repository-code: "https://github.com/Emmimal/correlation-blind"
 keywords:
   - correlation
   - neural networks
