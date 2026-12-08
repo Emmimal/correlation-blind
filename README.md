@@ -132,11 +132,6 @@ Gaussian data, and that the Gaussian Bayes ceiling is 66.28%.
 - Five data draws per dataset. The `--data_seeds 25` option is there for a larger check.
 - Test-set correlations match the target only approximately, by design.
 
-## AI assistance disclosure
-
-The experiment code and parts of the analysis plan were developed with help from an AI assistant
-(Claude, from Anthropic). The author ran the experiments, checked the outputs, and wrote the
-interpretation. *[Edit this paragraph so it states exactly what you did.]*
 
 ## References
 
