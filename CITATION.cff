@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "CorrelationBlind: identical Pearson correlation matrices, different learning problems"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Alexander
+    given-names: "Emmimal P"
+repository-code: "https://github.com/<your-username>/correlation-blind"
+keywords:
+  - correlation
+  - neural networks
+  - representation similarity
+  - centered kernel alignment
