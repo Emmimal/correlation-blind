@@ -7,7 +7,8 @@ Pearson correlation matrices over `(x1, x2, y)` are identical to floating-point 
 same neural network on each, and measures how much the learning problems still differ, both in
 predictive accuracy and inside the network (linear CKA on hidden layers).
 
-Article: *[add link after publication]*
+Article: [*Identical Correlations, Different Neural Networks: What Your Correlation Matrix Is Hiding
+]*](https://towardsdatascience.com/author/emmimalp.alexander/)
 
 ## Main results
 
