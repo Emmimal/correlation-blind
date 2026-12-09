@@ -7,7 +7,7 @@ name = "correlation-blind"
 version = "1.0.0"
 description = "Identical Pearson correlation matrices, different learning problems: a reproducible experiment."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Emmimal P Alexander" }]
 dependencies = [
