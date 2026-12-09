@@ -407,7 +407,7 @@ log("3. Logistic accuracy: " + "; ".join(f"{k} {summ.loc[k, 'logistic_acc']:.3f}
 log("3b. Tree / RBF-SVM accuracy: " + "; ".join(f"{k} {summ.loc[k, 'tree_acc']:.3f}/{summ.loc[k, 'svm_acc']:.3f}" for k in DS))
 r2 = cr[(cr.probe == "pooled") & (cr.layer == 2)].iloc[0]
 log(f"4. Pooled-probe layer-2 CKA: same sample/diff init {r2.within_same_sample:.3f}, "
-    f"diff data draw {r2.within_diff_draw:.3f}, different dataset {r2["between"]:.3f}")
+    f"diff data draw {r2.within_diff_draw:.3f}, different dataset {r2['between']:.3f}")
 with open(f"{OUT}/results_summary.txt", "w", encoding="utf-8") as fh:
     fh.write("\n".join(lines))
 print(f"\nDone. Everything is in ./{OUT}/")
